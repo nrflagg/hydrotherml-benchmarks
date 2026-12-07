@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrothermal benchmark intake form</title>
+<style>
+:root{--bg:#000;--panel:#0D2244;--panel2:#12305F;--line:#274A80;--text:#ece9e2;--dim:#a9a69e;--acc:#7FB2F0;--acclt:#A9CBF5;--main:#18468D;--warn:#e8b860;--hot:#ff7a59;--ok:#8fd6a8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;font-size:19px;line-height:1.45}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:500;line-height:1.15;margin:0}
+h1{font-size:46px;letter-spacing:.2px}
+h2{font-size:30px;margin-bottom:6px}
+h3{font-size:22px;margin:18px 0 6px}
+p{margin:8px 0}
+a{color:var(--acclt)}
+.kicker{color:var(--acclt);font-size:17px;letter-spacing:1.5px;text-transform:uppercase}
+.lede{font-size:23px;max-width:820px;margin:12px 0 4px}
+.dim{color:var(--dim)}
+.small{font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 8px;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--acc);padding-top:10px}
+.steps b{font-weight:500;font-size:21px;display:block}
+section,.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:22px 0}
+.limits{border-color:var(--acc)}
+.limits .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px}
+.limits ul{margin:6px 0;padding-left:20px}
+.limits li{margin:3px 0}
+.num{color:var(--acc);font-size:17px;letter-spacing:1px;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:12px;align-items:end}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.full{grid-column:1/-1}
+label,.lab{display:block;font-size:17px;color:var(--text)}
+.help{display:block;font-size:15.5px;color:var(--dim);line-height:1.3;margin-top:2px}
+input[type=text],input[type=email],input[type=number],select,textarea{width:100%;margin-top:4px;background:#0d0d10;color:var(--text);border:1px solid #3A5F9A;border-radius:4px;padding:9px 10px;font:inherit;font-size:18px;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row>*{flex:1 1 0;min-width:0}
+.row>.u{flex:0 0 108px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.check input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--acc);flex:0 0 auto}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-size:17px}
+.radios{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.radios label{display:flex;gap:8px;align-items:center;border:1px solid #3A5F9A;border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+.radios input{accent-color:var(--acc);width:18px;height:18px}
+button{font:inherit;font-size:17px;color:var(--text);background:var(--panel2);border:1px solid #3F66A6;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.primary{background:var(--main);color:#fff;border-color:var(--acc);font-weight:600}
+button.link{background:none;border:0;color:var(--acclt);text-decoration:underline;padding:4px 0;min-height:0}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.unit{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0;background:var(--panel2)}
+.unit .head{display:flex;gap:10px;align-items:center}
+.unit .head .sw{width:16px;height:16px;border-radius:3px;flex:0 0 auto;border:1px solid #555}
+.unit .head input{flex:1}
+.unit .grid{gap:8px 12px;margin-top:8px}
+.preview{position:sticky;top:10px}
+.preview svg{width:100%;height:auto;display:block;background:#050506;border:1px solid var(--line);border-radius:4px}
+.legend{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid #555}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:400}
+.scroll{overflow:auto;max-height:300px;border:1px solid var(--line);border-radius:4px;margin-top:10px}
+.sweeprow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
+.sweeprow .check{margin:0}
+.sweeprow.off .mm{opacity:.4}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--acclt);font-size:17px}
+.formula{font-style:italic;font-size:21px;margin:8px 0}
+#warnings{list-style:none;padding:0;margin:10px 0 0}
+#warnings li{border-left:3px solid var(--warn);padding:6px 12px;margin:8px 0;background:#1b1810}
+#warnings li.error{border-color:var(--hot);background:#1f1310}
+#warnings li.note{border-color:var(--acc);background:#081730}
+#warnings li b{font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tabs button[aria-selected=true]{border-color:var(--acc);color:var(--acc)}
+pre{background:#050506;border:1px solid var(--line);border-radius:4px;padding:12px;margin:10px 0 0;overflow:auto;max-height:420px;font:13px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d9d6cf;white-space:pre;tab-size:4}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.status{font-size:16px;color:var(--ok);min-height:22px}
+.fallback{width:100%;min-height:140px;font:13px ui-monospace,Menlo,Consolas,monospace;margin-top:8px}
+.addr{font-size:24px;user-select:all;word-break:break-all}
+.badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:3px;padding:0 8px;font-size:15px;letter-spacing:.5px;text-transform:uppercase;vertical-align:2px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:16.5px;color:var(--dim)}
+[hidden]{display:none!important}
+@media (max-width:760px){
+ body{font-size:18px}
+ main{padding:18px 14px 50px}
+ h1{font-size:34px}
+ h2{font-size:26px}
+ .lede{font-size:20px}
+ .steps,.limits .cols,.grid,.grid.three,.grid.four,.split{grid-template-columns:minmax(0,1fr)}
+ .grid.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ section,.box{padding:16px 14px}
+ .preview{position:static}
+ .sweeprow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sweeprow .check{grid-column:1/-1}
+ pre{max-height:320px;font-size:12px}
+}
+input[type=tel],input[type=file]{width:100%;margin-top:4px;background:#0d0d10;color:var(--text);border:1px solid #3A5F9A;border-radius:4px;padding:9px 10px;font:inherit;font-size:18px;min-height:44px}
+input[readonly]{opacity:.6}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 4px}
+.paths button{text-align:left;padding:14px 16px;font-size:17.5px;line-height:1.3;color:var(--dim)}
+.paths button b{display:block;font-size:24px;font-weight:500;color:var(--text);margin-bottom:2px}
+.paths button[aria-pressed=true]{border-color:var(--acc);background:#18468D;box-shadow:inset 3px 0 0 var(--acc)}
+details.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 22px;margin:22px 0}
+details.box>summary{font-size:25px;color:var(--text);font-weight:500}
+details.limits{border-color:var(--acc)}
+#stepbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-top:20px}
+#stepnav{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+#stepnav button{min-height:40px;padding:4px 12px;font-size:16.5px}
+#stepnav button[aria-current=step]{border-color:var(--acc);color:var(--acc)}
+#stepnav .n{color:var(--acc);margin-right:6px}
+.progress{height:4px;background:var(--line);border-radius:2px;margin-top:8px}
+.progress i{display:block;height:4px;background:var(--acc);border-radius:2px;width:0;transition:width .15s}
+#steplabel{font-size:16px;color:var(--dim);margin-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#issues{color:var(--warn)}
+form:not(.showall) section[data-step]:not(.active){display:none}
+form.showall .stepfoot{display:none}
+.path-quick .fullonly,.path-full .quickonly{display:none!important}
+.stepfoot{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+details.unit>summary{display:flex;gap:10px;align-items:center;color:var(--text);min-height:32px}
+details.unit>summary .sw{width:16px;height:16px;border-radius:3px;flex:0 0 auto;border:1px solid #555}
+details.unit>summary .dim{margin-left:auto;text-align:right}
+.rowcard{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;background:var(--panel2)}
+.rowcard .grid{margin-top:0;gap:8px 10px}
+.rowcard .rm{margin-top:8px}
+.grid.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.grid.five{grid-template-columns:.7fr .7fr 1.6fr .8fr 1.4fr}
+.sweeprow{grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.1fr)}
+#preflight{list-style:none;padding:0;margin:10px 0 0}
+#preflight li{display:grid;grid-template-columns:70px minmax(0,190px) minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16.5px;align-items:start}
+.pf{display:inline-block;text-align:center;border-radius:3px;font-size:13.5px;letter-spacing:.5px;text-transform:uppercase;border:1px solid;font-family:ui-sans-serif,system-ui,sans-serif;padding:1px 0}
+.pf.pass{color:var(--ok)}.pf.warn{color:var(--warn)}.pf.fail{color:var(--hot)}
+.gtc{border:1px dashed var(--warn);border-radius:6px;padding:10px 14px;margin-top:14px}
+.gtc>summary{color:var(--warn)}
+.notes{list-style:none;padding:0;margin:8px 0 0;font-size:16.5px}
+.notes li{border-left:3px solid var(--acc);padding:3px 10px;margin:5px 0;background:#081730}
+.notes li.r{border-color:var(--ok);background:#101a14}
+.next{border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin:14px 0}
+.next ol{margin:6px 0;padding-left:22px}
+.deskonly{display:inline-block}
+@media (max-width:760px){
+ .paths{grid-template-columns:minmax(0,1fr)}
+ details.box{padding:12px 14px}
+ details.box>summary{font-size:22px}
+ #stepnav .t{display:none}
+ #stepnav .n{margin:0}
+ #stepnav button{min-width:40px;padding:4px 0;flex:1 1 0}
+ .grid.six,.grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sweeprow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #preflight li{grid-template-columns:64px minmax(0,1fr)}
+ #preflight li span:last-child{grid-column:1/-1}
+ .deskonly{display:none}
+}
+
+.status{overflow-wrap:anywhere}
+.getback{font-size:20px;max-width:820px;margin:6px 0 10px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 6px}
+.chips li{border:1px solid var(--acc);border-radius:999px;padding:3px 14px;font-size:17px;color:var(--text);background:#081730}
+details.limits{border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0 0;margin:10px 0 8px;background:none}
+details.limits>summary{font-size:18px}
+.gate{border-left:3px solid var(--warn);background:#1b1810;padding:8px 12px;margin:10px 0}
+#sendactions button{flex:1 1 auto}
+#filesbox{margin-top:18px}
+.addr{display:inline-block;word-break:normal;overflow-wrap:anywhere}
+.grid.nums{align-items:end}
+.row>select.u{flex:0 0 112px}
+.layers{margin-top:8px}
+.lrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.15fr);gap:6px 8px;align-items:end;margin-top:6px}
+.lrow input{margin-top:0}
+.lhead span{font-size:16px;color:var(--dim)}
+.lhead select{font-size:16px;min-height:38px;padding:4px 6px}
+.extra{border-left:3px solid var(--acc);padding:2px 0 4px 14px;margin:16px 0 6px}
+.extra h3{margin-top:4px}
+@media (max-width:760px){.grid.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.grid.nums .row{gap:4px}.grid.nums .row>select.u{flex:0 0 74px;padding:9px 4px;font-size:16px}.grid.nums label{font-size:16.5px}.grid.nums .help{font-size:14.5px}.lrow{gap:6px}.lrow input{padding:9px 6px}}
+.offer{font-size:19px;max-width:820px;margin:6px 0}
+.limline{max-width:820px;margin:6px 0 4px;font-size:18px}
+.checks{margin-top:14px}
+.checks .check{margin-top:10px}
+#dynk_how{margin:6px 0 4px 34px}
+#sendactions #mailbtn{min-width:200px;font-size:21px;width:100%}
+#mailnote{border-left-color:var(--acc);background:#081730}
+#mailto{text-decoration:none}
+#mailnote .addr,#subnote .addr{font-size:inherit}
+@media (max-width:760px){.addr{font-size:22px}#mailnote .addr,#subnote .addr{font-size:inherit}.offer{font-size:18px}.limline{font-size:17px}#submitrow button{flex:1 1 100%}.chips li{font-size:16px;padding:2px 12px}#sendactions button{flex:1 1 100%}#sendactions a{flex:1 1 100%;display:flex}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">HydrotherML &middot; benchmark intake</div>
+  <h1>Hydrothermal benchmark intake form</h1>
+  <p class="lede">Send us a difficult problem. We&rsquo;ll make it a benchmark.</p>
+  <p class="offer"><b>Possible use cases:</b> geothermal exploration &middot; superhot and enhanced geothermal &middot; underground heat storage &middot; lithium and ore systems, such as epithermal gold &middot; seafloor vent fields &middot; ridge-flank circulation &middot; volcanic unrest</p>
+  <p class="offer">Industry, agencies and researchers welcome.</p>
+  <p class="offer"><b>Free.</b> If it fits, time allows, and it does not overlap current benchmarks, we will build a HYDROTHERM parameter sweep to learn which settings matter for your particular system: temperature and fluid-flow histories.</p>
+  <p class="offer">We can send back results from both HYDROTHERM and the AI forecast. Ideally, you can validate them with data you have.</p>
+  <p class="offer">You send a 2-D cross-section: rock, permeability, heat source, boundaries. If you are interested, we can follow up to extend it to 3-D.</p>
+  <ul class="chips" aria-label="The three main limits"><li>Pure water &mdash; no salt, no CO&#8322;</li><li>2-D section to start</li><li>Research use only</li></ul>
+  <p class="limline" id="limline">Not yet possible: brines, CO&#8322;, chemistry, ice, dual porosity.</p>
+  <p class="offer" id="openline">Data, code, trained models and scores will be released openly. For a confidential site, send an analogue.</p>
+  <details class="limits" id="limits">
+    <summary>All the limits: what we can and can&rsquo;t model yet</summary>
+    <div class="cols">
+      <div>
+        <h3>The simulator (USGS HYDROTHERM v3)</h3>
+        <ul>
+          <li>Pure water and steam only. No brines, no CO<sub>2</sub> or other gases, no chemistry. Sea water is modelled as fresh water for now.</li>
+          <li>No ice.</li>
+          <li>We start with a 2-D vertical section (x&ndash;z). If you are interested, tick the box in step 2 and we can follow up to extend it to 3-D.</li>
+          <li>Permeability can change with time (dynamic permeability): tick the box in step 2 and say how.</li>
+          <li>No dual porosity (one rock, one pore space per cell). No capillary pressure.</li>
+          <li>Wells only as fixed rates, added by hand.</li>
+          <li>Up to 1200 &deg;C and 1000 MPa.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The first model we build</h3>
+        <ul>
+          <li>Flat top, held at one pressure and temperature. No topography.</li>
+          <li>Rock units as rectangles on an even grid.</li>
+        </ul>
+        <h3>The AI forecast</h3>
+        <ul>
+          <li>We start in 2-D. It predicts temperature, pressure and steam fraction. No flow (velocity) output yet.</li>
+        </ul>
+        <h3>Please note</h3>
+        <ul>
+          <li>Results are research-grade. Do not use them for operational, drilling or investment decisions.</li>
+          <li>If your problem hits a limit, send it anyway. The page will tell you, not stop you.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+  <p class="dim small" id="howlong">Filling this out should take about 2 minutes. This page sends nothing by itself: on the last step, &ldquo;Email this to us&rdquo; opens a draft in your own email app, and you press send there.</p>
+</header>
+
+<form id="intake" novalidate autocomplete="on">
+
+<div id="stepbar">
+  <ol id="stepnav" aria-label="Steps"></ol>
+  <div class="progress" aria-hidden="true"><i id="progbar"></i></div>
+  <div id="steplabel"><span id="stepname" aria-live="polite"></span><span id="issues" aria-live="polite"></span></div>
+</div>
+
+<section aria-labelledby="h_you" data-step="you" id="s_you">
+  <h2 id="h_you">About you</h2>
+  <div class="grid">
+    <div><label for="c_name">Name</label><input type="text" id="c_name" autocomplete="name"></div>
+    <div><label for="c_email">Email <span class="dim">(needed, so we can write back)</span></label><input type="email" id="c_email" autocomplete="email" inputmode="email" required aria-required="true"></div>
+    <div><label for="c_org">Organization</label><input type="text" id="c_org" autocomplete="organization"></div>
+    <div><label for="c_role">Role</label><input type="text" id="c_role" autocomplete="organization-title" placeholder="e.g. reservoir engineer, PhD student"></div>
+    <div><label for="c_sector">Sector</label>
+      <select id="c_sector"><option value="industry">Industry</option><option value="agency">Agency</option><option value="academic" selected>Academic</option><option value="other">Other</option></select></div>
+    <div><label for="c_country">Country</label><input type="text" id="c_country" autocomplete="country-name"></div>
+  </div>
+  <details>
+    <summary>Optional: phone, deadline, how you heard of us, credit</summary>
+    <div class="grid">
+      <div><label for="c_phone">Phone (optional)</label><input type="tel" id="c_phone" autocomplete="tel"></div>
+      <div><label for="c_deadline">Is there a date you need this by? (optional)</label><input type="text" id="c_deadline" placeholder="e.g. before March, or no rush"></div>
+      <div><label for="c_heard">How did you hear about us?</label><input type="text" id="c_heard" value="AGU26 poster H13L-1581"></div>
+      <div><label for="c_credit">How should we credit you or your data? (optional)</label><input type="text" id="c_credit" placeholder="e.g. name the company, cite a report, or stay anonymous"></div>
+    </div>
+  </details>
+  <div class="grid">
+    <div class="full"><label for="c_share">How may results be shared?</label>
+      <select id="c_share">
+        <option value="private" selected>Private (results come back to you only)</option>
+        <option value="stand_in">Stand-in only: you may publish a look-alike with changed details</option>
+        <option value="open">Open benchmark: you may publish the problem and results</option>
+      </select><span class="help">Private is the default. Nothing is published unless you choose otherwise here and we confirm with you by email.</span></div>
+    <div class="full check"><input type="checkbox" id="c_owner"><label for="c_owner">I own this data, or the owner has agreed that I may send it.</label></div>
+    <div class="full check"><input type="checkbox" id="c_consent"><label for="c_consent">Yes, the group may contact me about this problem.
+      <span class="help">Your details go only into the email you send from the last step. This page does not send or upload them.</span></label></div>
+  </div>
+  <div class="stepfoot"><span></span><button type="button" class="primary" data-go="next">Next</button></div>
+</section>
+
+<section aria-labelledby="h_problem" data-step="problem" id="s_problem">
+  <h2 id="h_problem">The problem</h2>
+  <div class="grid">
+    <div><label for="p_title">Short title</label><input type="text" id="p_title" placeholder="e.g. Steam zone under a clay cap"></div>
+    <div><label for="p_type">Type</label><select id="p_type"></select>
+      <span class="help" id="type_note" hidden>Seafloor and subseafloor problems are modelled as fresh water for now: the simulator is pure water.</span></div>
+    <div class="full"><label for="p_question">The question, in one or two sentences</label>
+      <textarea id="p_question" placeholder="Example: How permeable must the reservoir be for a steam zone to form under the cap?"></textarea></div>
+  </div>
+  <h3>Rough numbers</h3>
+  <p class="dim small">All optional. Guesses are fine. A number and its unit; leave blank what you do not know.</p>
+  <div class="grid nums">
+    <div><label for="q_width">Section width</label><div class="row"><input type="text" inputmode="decimal" id="q_width" placeholder="e.g. 6"><select class="u" id="q_width_u" aria-label="Unit for section width"><option value="km" selected>km</option><option value="m">m</option></select></div></div>
+    <div><label for="q_depth">Section depth<span class="help">Below the ground, or below the seafloor.</span></label><div class="row"><input type="text" inputmode="decimal" id="q_depth" placeholder="e.g. 3"><select class="u" id="q_depth_u" aria-label="Unit for section depth"><option value="km" selected>km</option><option value="m">m</option></select></div></div>
+    <div><label for="q_tmax">Hottest temperature</label><div class="row"><input type="text" inputmode="decimal" id="q_tmax" placeholder="e.g. 300"><select class="u" id="q_tmax_u" aria-label="Unit for hottest temperature"><option value="C" selected>&deg;C</option><option value="F">&deg;F</option></select></div></div>
+    <div><label for="q_heatdepth">Depth of the hottest rock or heat source<span class="help">An intrusion top, a hot reservoir, a basement contact.</span></label><div class="row"><input type="text" inputmode="decimal" id="q_heatdepth" placeholder="e.g. 2.5"><select class="u" id="q_heatdepth_u" aria-label="Unit for depth of the hottest rock or heat source"><option value="km" selected>km</option><option value="m">m</option></select></div></div>
+    <div><label for="q_heatflow">Heat flow from below, if known (mW/m&sup2;)</label><div class="row"><input type="text" inputmode="decimal" id="q_heatflow" placeholder="e.g. 80"><input type="hidden" id="q_heatflow_u" value="mW"></div></div>
+    <div><label for="q_time">Time span of interest<span class="help">How long the model should run (kyr = thousand years).</span></label><div class="row"><input type="text" inputmode="decimal" id="q_time" placeholder="e.g. 10"><select class="u" id="q_time_u" aria-label="Unit for time span of interest"><option value="yr">yr</option><option value="kyr" selected>kyr</option><option value="Myr">Myr</option></select></div></div>
+  </div>
+  <div id="x_sea" class="extra" hidden>
+    <h3>Seafloor details</h3>
+    <div class="grid nums">
+      <div><label for="q_setting">Setting</label><select id="q_setting"><option value="ridge_flank" selected>Ridge flank</option><option value="vents">Vent field / axis</option><option value="other">Other</option></select></div>
+      <div><label for="q_water">Water depth<span class="help">Sets the pressure at the seafloor.</span></label><div class="row"><input type="text" inputmode="decimal" id="q_water" placeholder="e.g. 2600"><select class="u" id="q_water_u" aria-label="Unit for water depth"><option value="m" selected>m</option><option value="km">km</option></select></div></div>
+    </div>
+    <div class="grid nums" id="x_flank">
+      <div><label for="q_sed">Sediment thickness</label><div class="row"><input type="text" inputmode="decimal" id="q_sed" placeholder="e.g. 250"><select class="u" id="q_sed_u" aria-label="Unit for sediment thickness"><option value="m" selected>m</option><option value="km">km</option></select></div></div>
+      <div><label for="q_bk">Basement permeability</label><div class="row"><input type="text" inputmode="decimal" id="q_bk" placeholder="e.g. 1e-12"><select class="u" id="q_bk_u" aria-label="Unit for basement permeability"><option value="m2" selected>m&sup2;</option><option value="mD">mD</option><option value="log">log10 m&sup2;</option></select></div></div>
+    </div>
+  </div>
+  <h3>Layers, top down <span class="dim small">(optional, up to four)</span></h3>
+  <div class="layers" role="group" aria-label="Layers, top down">
+    <div class="lrow lhead"><span>Name</span><span>Thickness<select id="l_tu" aria-label="Unit for layer thickness"><option value="m" selected>m</option><option value="km">km</option></select></span><span>Permeability<select id="l_ku" aria-label="Unit for layer permeability"><option value="m2" selected>m&sup2;</option><option value="mD">mD</option><option value="log">log10 m&sup2;</option></select></span></div>
+    <div class="lrow"><input type="text" id="l1_name" aria-label="Layer 1 name" placeholder="e.g. clay cap"><input type="text" inputmode="decimal" id="l1_th" aria-label="Layer 1 thickness" placeholder="500"><input type="text" inputmode="decimal" id="l1_k" aria-label="Layer 1 permeability" placeholder="1e-18"></div>
+    <div class="lrow"><input type="text" id="l2_name" aria-label="Layer 2 name" placeholder="e.g. reservoir"><input type="text" inputmode="decimal" id="l2_th" aria-label="Layer 2 thickness"><input type="text" inputmode="decimal" id="l2_k" aria-label="Layer 2 permeability"></div>
+    <div class="lrow"><input type="text" id="l3_name" aria-label="Layer 3 name" placeholder="e.g. basement"><input type="text" inputmode="decimal" id="l3_th" aria-label="Layer 3 thickness"><input type="text" inputmode="decimal" id="l3_k" aria-label="Layer 3 permeability"></div>
+    <div class="lrow"><input type="text" id="l4_name" aria-label="Layer 4 name"><input type="text" inputmode="decimal" id="l4_th" aria-label="Layer 4 thickness"><input type="text" inputmode="decimal" id="l4_k" aria-label="Layer 4 permeability"></div>
+  </div>
+  <p class="dim small" id="drawnote">Later we hope to read a 2-D cross-section drawing directly; for now, describe the layers here.</p>
+  <div class="grid">
+    <div class="full"><label for="q_rocks">Anything else about the rocks</label><input type="text" id="q_rocks" placeholder="e.g. a fault on the east side; fractured below 2 km"></div>
+    <div class="full check"><input type="checkbox" id="q_dynk"><label for="q_dynk">Permeability changes with time in this problem. <span class="dim">(optional)</span></label></div>
+    <div class="full" id="dynk_how" hidden><label for="q_dynk_how">How does it change? One line is enough.</label><input type="text" id="q_dynk_how" maxlength="240" placeholder="e.g. fractures seal as minerals form; a fault opens after an earthquake"></div>
+    <div class="full check"><input type="checkbox" id="q_3d"><label for="q_3d">I am interested in a follow-up to extend this to 3-D. <span class="dim">(optional)</span></label></div>
+    <div class="full"><label for="q_wants">What would you like back?</label><input type="text" id="q_wants" placeholder="e.g. where it boils, heat output at the surface, how sure we can be"></div>
+    <div class="full"><label for="q_vary">What could be varied?<span class="help">The things you are least sure of. We test which of them matter.</span></label><input type="text" id="q_vary" placeholder="e.g. reservoir permeability, depth of the heat source, cap thickness"></div>
+  </div>
+  <div class="stepfoot"><button type="button" data-go="back">Back</button><button type="button" class="primary" data-go="next">Next</button></div>
+</section>
+
+<section aria-labelledby="so" data-step="send" id="outputs">
+  <h2 id="so">Send</h2>
+  <ul id="warnings" aria-live="polite"></ul>
+  <p id="sendgate" class="gate" role="status" hidden>Add your email address in step 1 so we can write back. The buttons below turn on once it is there. <button type="button" class="link" data-step="you">Go to step 1</button></p>
+  <div class="actions" id="sendactions">
+    <a id="mailto"><button type="button" class="primary" id="mailbtn">Email this to us</button></a>
+    <button type="button" id="cp_sum">Copy</button>
+    <button type="button" id="dl_json">Download</button>
+  </div>
+  <p id="mailnote" class="gate" role="status" aria-live="polite" hidden><b>Your email app should now show a draft. Press send there to submit.</b> <span class="dim">If no draft opened, press Copy and paste the text into an email to <span class="addr">noahrflagg@uky.edu</span>, or press Download and attach the file.</span></p>
+  <div class="status" id="sumstatus" role="status"></div>
+  <p class="dim small" id="subnote">&ldquo;Email this to us&rdquo; opens a draft to <span class="addr">noahrflagg@uky.edu</span> in your own email app, with the summary below already in it. Nothing is sent until you press send there.</p>
+
+  <pre id="summary" tabindex="0" aria-label="Summary of your problem" style="white-space:pre-wrap;max-height:300px"></pre>
+  <div class="next">
+    <h3 style="margin-top:0">What happens next</h3>
+    <ol>
+      <li>We read your problem. We may write back with questions.</li>
+      <li>If it fits, time allows, and it does not overlap current benchmarks, we will build a HYDROTHERM parameter sweep to learn which settings matter for your particular system: temperature and fluid-flow histories.</li>
+      <li>We can send back results from both HYDROTHERM and the AI forecast. Ideally, you can validate them with data you have. Nothing is published unless you chose that and we confirm it with you.</li>
+    </ol>
+    <p class="dim small">Free. We cannot promise a turnaround time. Research use only: not for operational, drilling or investment decisions.</p>
+  </div>
+  <details id="filesbox">
+    <summary>See the problem file (problem.json)</summary>
+    <pre id="out" tabindex="0" aria-label="Problem file contents"></pre>
+    <div class="actions"><button type="button" id="cp_one">Copy problem file</button><span class="status" id="onestatus" role="status"></span></div>
+  </details>
+  <textarea class="fallback" id="cp_fallback" hidden aria-label="Text to copy by hand"></textarea>
+  <div class="stepfoot"><button type="button" data-go="back">Back</button><span></span></div>
+</section>
+
+<div class="actions"><button type="button" class="link" id="preset_reset">Clear the form</button></div>
+</form>
+
+<footer>
+  <p><b style="color:var(--text);font-weight:500">Noah G. Randolph-Flagg</b>, University of Kentucky &middot; noahrflagg@uky.edu &middot; www.tectonichydrology.com</p>
+  <p>HydrotherML: Noah G. Randolph-Flagg (University of Kentucky); Robin Walters, Claire Schlesinger, Vedanth Nilabh (Northeastern University).</p>
+  <p>Simulator: Kipp, Hsieh &amp; Charlton (2008), HYDROTHERM Version 3, USGS Techniques and Methods 6-A25.</p>
+  <p>This material is based upon work supported by the National Science Foundation under Award No. 2616117.</p>
+</footer>
+
+</main>
+
+<script id="core">
+/* ==== HydrotherML public quick submit: pure functions, no DOM. Tested headlessly (tests/). ==== */
+var HQ = (function () {
+  'use strict';
+  var SCHEMA = 'hydrotherml-intake/0.5', GENERATOR = 'hydrotherml-intake-page 5.0.0 (public quick submit)', ADDRESS = 'noahrflagg@uky.edu';
+  var TYPES = [['geothermal_natural_state', 'Geothermal field (natural state)'], ['geothermal_enhanced_superhot', 'Enhanced / superhot geothermal'], ['geothermal_exploration_blind', 'Geothermal exploration (blind systems)'],
+    ['lithium_critical_minerals', 'Lithium & critical-mineral systems'], ['ore_forming', 'Ore-forming systems (porphyry, epithermal)'], ['volcanic_unrest', 'Volcanic unrest & hazards'], ['boiling_clay_cap', 'Boiling under clay caps'],
+    ['seafloor_subseafloor', 'Seafloor vents & subseafloor circulation'], ['heat_storage', 'Underground heat storage'], ['groundwater_heat_source', 'Groundwater near heat sources'], ['other', 'Other']];
+  /* summary lines: [key in rough, label, always shown]. The group reads these labels back from a pasted email. */
+  var ROUGH = [['width', 'Section width', 1], ['depth', 'Section depth', 1], ['t_max', 'Hottest temperature', 1], ['heat_depth', 'Depth of heat source or hottest rock', 1], ['heat_flow', 'Heat flow'], ['time_span', 'Time span'],
+    ['seafloor_setting', 'Seafloor setting'], ['water_depth', 'Water depth'], ['sediment_thickness', 'Sediment thickness'], ['basement_k', 'Basement permeability'], ['layers', 'Layers'], ['rocks', 'Other rock notes'], ['dynamic_k', 'Permeability changes with time'], ['wish_3d', 'Expand to 3D'], ['observations', 'Observations'], ['wants', 'Want back', 1], ['vary', 'Could be varied', 1]];
+  var SEA = 'seafloor_subseafloor', MD = 9.869233e-16, LENF = { km: 1000, m: 1 }, TIMEF = { yr: 1, kyr: 1000, Myr: 1e6 }, SETTING = { ridge_flank: 'ridge flank (sediment over basement)', vents: 'vent field or ridge axis', other: 'other' };
+  function numOf(t) { t = String(t == null ? '' : t).trim().replace(',', '.'); return t === '' || !isFinite(Number(t)) ? NaN : Number(t); }
+  function sig6(x) { return Number(Number(x).toPrecision(6)); }
+  function kOf(t, u) { var n = numOf(t); if (!isFinite(n)) return NaN; var k = u === 'mD' ? n * MD : u === 'log' ? sig6(Math.pow(10, n)) : n; return k > 0 ? k : NaN; }
+  function kText(t, u) { var n = numOf(t); if (!isFinite(n)) return String(t).trim(); return u === 'mD' ? n + ' mD' : sig6(u === 'log' ? Math.pow(10, n) : n) + ' m2'; }
+  /* The form's number + unit boxes -> "rough" (plain text, one value per key, as before) and "numbers" (SI, new in 0.4).
+     fields: { type, width: [text, unit], depth, t_max, heat_depth, heat_flow, time, setting, water, sed, bk, l_tu, l_ku, layers: [{ name, th, k }] (up to 4), rocks, wants, vary,
+             dynk: bool, dynk_how: text, wish3d: bool }  (the last three are new in 0.5 and come back as "requests") */
+  function roughAndNumbers(fl) {
+    var r = {}, n = {}, sea = fl.type === SEA, flank = sea && fl.setting === 'ridge_flank';
+    var q = function (key, numKey, pair, factor, unitText) { /* a typed value that is not a plain number is kept as text and left out of numbers */
+      var t = String((pair && pair[0]) == null ? '' : pair[0]).trim(), u = pair && pair[1], x = numOf(t);
+      if (t === '') { r[key] = ''; return; }
+      if (!isFinite(x)) { r[key] = t; return; }
+      r[key] = x + ' ' + (unitText || u); n[numKey] = sig6(factor(x, u));
+    };
+    var len = function (x, u) { return x * (LENF[u] || 1); };
+    q('width', 'width_m', fl.width, len); q('depth', 'depth_m', fl.depth, len);
+    q('t_max', 't_max_C', fl.t_max, function (x, u) { return u === 'F' ? (x - 32) / 1.8 : x; }); q('heat_depth', 'heat_depth_m', fl.heat_depth, len);
+    q('heat_flow', 'heat_flow_mW_m2', fl.heat_flow, function (x) { return x; }, 'mW/m2'); q('time_span', 'time_span_yr', fl.time, function (x, u) { return x * (TIMEF[u] || 1); });
+    if (sea) {
+      r.seafloor_setting = SETTING[fl.setting] || ''; n.seafloor_setting = fl.setting || null; q('water_depth', 'water_depth_m', fl.water, len);
+      if (flank) {
+        q('sediment_thickness', 'sediment_thickness_m', fl.sed, len);
+        var bt = String((fl.bk && fl.bk[0]) == null ? '' : fl.bk[0]).trim(); r.basement_k = bt === '' ? '' : kText(bt, fl.bk[1]); if (isFinite(kOf(bt, fl.bk[1]))) n.basement_k_m2 = kOf(bt, fl.bk[1]);
+      }
+    }
+    var L = (fl.layers || []).slice(0, 4).map(function (l) { return { name: String(l.name || '').replace(/[,;|:\s]+/g, ' ').trim(), th: String(l.th || '').trim(), k: String(l.k || '').trim() }; }).filter(function (l) { return l.name || l.th || l.k; });
+    r.layers = L.map(function (l, i) { var th = numOf(l.th); return [l.name || 'Layer ' + (i + 1), l.th === '' ? '' : (isFinite(th) ? th + ' ' + fl.l_tu : l.th), l.k === '' ? '' : kText(l.k, fl.l_ku)].filter(Boolean).join(' '); }).join('; ');
+    if (L.length) n.layers = L.map(function (l, i) { var th = numOf(l.th), k = kOf(l.k, fl.l_ku); return { name: l.name || 'Layer ' + (i + 1), thickness_m: isFinite(th) && th > 0 ? sig6(len(th, fl.l_tu)) : null, k_m2: isFinite(k) ? k : null }; });
+    r.rocks = String(fl.rocks || '').trim(); r.wants = String(fl.wants || '').trim(); r.vary = String(fl.vary || '').trim();
+    /* 0.5: two optional wishes. They are notes for the group; no model setting is derived from them. */
+    var how = one(fl.dynk_how).slice(0, 240), req = { expand_3d: !!fl.wish3d, dynamic_permeability: !!fl.dynk, dynamic_permeability_how: fl.dynk ? how : '' };
+    r.dynamic_k = fl.dynk ? 'yes' + (how ? '. ' + how : ' (no details given)') : ''; r.wish_3d = fl.wish3d ? 'yes, interested in a follow-up' : '';
+    Object.keys(r).forEach(function (k) { if (r[k] === '' && ['width', 'depth', 't_max', 'heat_depth', 'rocks', 'wants', 'vary'].indexOf(k) < 0) delete r[k]; });
+    return { rough: r, numbers: n, requests: req };
+  }
+  var KW = [
+    [/brine|salin|\bsalt|nacl|\btds\b|seawater|sea water/, 'You mention salt, brine or sea water. The simulator handles pure water and steam only, so the fluid is modelled as fresh water for now.'],
+    [/\bco2\b|co₂|carbon dioxide|\bh2s\b|non-?condens|\bgas(es)?\b|methane/, 'You mention CO2 or other gases. They are not modelled: pure water and steam only.'],
+    [/\b3-?d\b|three[- ]dimension/, 'You mention 3-D. We start with a 2-D section. Tick the box in step 2 if you are interested in a follow-up to extend it to 3-D.'],
+    [/\bice\b|permafrost|glacier|frozen|freez/, 'You mention ice or freezing. Ice is not modelled yet: water and steam only.'],
+    [/chemi|precipitat|dissol|mineral reaction|\bph\b|reactive/, 'You mention chemistry or mineral reactions. Chemistry is not modelled yet. A change in permeability with time can be described with the box in step 2.'],
+    [/\binject|\bre-?inject|\bproduc(tion|ing|er)|\bpump(ed|ing)\b|doublet|\begs\b|stimulat|extraction|withdraw/, 'You mention injection, production or pumping. The simulator takes wells only as fixed rates, added by hand. Give the rates in the question box and we will see what can be done.'],
+    [/capillar|unsaturated|vadose/, 'You mention capillary or unsaturated effects. Capillary pressure is zero in these models.'],
+    [/dual[- ]poro|fracture[- ]matrix|double[- ]poro/, 'You mention dual porosity. It is not possible yet. Each cell has one rock and one pore space; a fracture zone can be drawn as a narrow high-permeability unit instead.'],
+    [/radial|axisymm|cylindrical/, 'You mention a radial or axisymmetric set-up. We run x–z slices only for now; radial may come later.'],
+    [/operational|drill(ing)? (target|decision)|permit|safety case|investment/, 'Results are research-grade and are not meant for operational, drilling or investment decisions.']
+  ];
+  function ascii(s) { return String(s == null ? '' : s).replace(/[‒-―]/g, '-').replace(/[^\x20-\x7E]/g, '?'); }
+  function slug(s) { return (ascii(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40)) || 'problem'; }
+  function emailOk(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e || '').trim()); }
+  function typeLabel(v) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === v) return TYPES[i][1]; return v || ''; }
+  function one(s) { return String(s == null ? '' : s).replace(/\s*\n\s*/g, ' ').trim(); }
+  function validate(spec) { /* warn, never block: the only gate is the email address, checked by emailOk */
+    var W = [], c = spec.contact || {}, p = spec.problem || {}, r = spec.rough || {}, add = function (level, msg) { W.push({ level: level, msg: msg }); };
+    var text = [p.title, p.question, p.observations, r.width, r.depth, r.t_max, r.heat_depth, r.layers, r.rocks, r.wants, r.vary, r.dynamic_k].join(' ').toLowerCase();
+    if (p.type === 'seafloor_subseafloor' && !KW[0][0].test(text)) add('limit', 'Seafloor problem: sea water is modelled as fresh water for now, because the simulator handles pure water only.');
+    KW.forEach(function (k) { if (k[0].test(text)) add('limit', k[1]); });
+    if (c.email && !emailOk(c.email)) add('warn', 'That email address does not look complete.');
+    if (!c.consent) add('note', 'Tick “the group may contact me” in step 1, or we cannot reply.');
+    if (c.sharing && c.sharing !== 'private' && !c.owner_ok) add('note', 'You chose to let us publish something. Please tick the box saying the data owner agrees, or switch sharing to Private.');
+    if (!p.title) add('note', 'Give the problem a short title in step 2.');
+    if (!p.question) add('note', 'Add the question in step 2, even one sentence.');
+    if (spec.requests && spec.requests.dynamic_permeability && !spec.requests.dynamic_permeability_how) add('note', 'You ticked “permeability changes with time”. One line on how it changes would help (step 2).');
+    return W;
+  }
+  function problemJson(spec, warnings, createdIso) {
+    var p = spec.problem || {};
+    return { schema: SCHEMA, schema_version: SCHEMA, generator_version: GENERATOR, status: 'Quick submission from the HydrotherML intake page. No model has been built or run.', created_utc: createdIso || null,
+      kind: 'quick_submit', quick: true, contact: spec.contact || {},
+      problem: { title: p.title || '', type: p.type || 'other', type_label: typeLabel(p.type), question: p.question || '', observations: p.observations || '' },
+      rough: spec.rough || {},
+      numbers: spec.numbers || {},
+      requests: { expand_3d: !!(spec.requests && spec.requests.expand_3d), dynamic_permeability: !!(spec.requests && spec.requests.dynamic_permeability), dynamic_permeability_how: String((spec.requests && spec.requests.dynamic_permeability_how) || '') },
+      limits_flagged: (warnings || []).map(function (w) { return w.level + ': ' + w.msg; }),
+      note: 'No model has been built and nothing has been run in HYDROTHERM. "rough" holds the values as typed, with their units; "numbers" holds the same values in SI units (m, C, yr, mW/m2, m2) where they were plain numbers. "requests" holds two optional wishes (3-D later; permeability that changes with time): notes for the group, not model settings.' };
+  }
+  /* One "Label: value" per line, so a pasted email can be read back by machine. short: for the mailto draft. */
+  function summaryText(spec, warnings, short) {
+    var c = spec.contact || {}, p = spec.problem || {}, r = spec.rough || {}, cut = function (t, n) { t = one(t); return short && t.length > n ? t.slice(0, n - 3) + '...' : t; };
+    var lim = (warnings || []).filter(function (w) { return w.level === 'limit' || w.level === 'warn'; }), nmax = short ? 3 : 8;
+    var L = ['Hello Noah,', '', 'I would like to send a hot-water problem to HydrotherML.', '', 'Title: ' + (one(p.title) || '(untitled)'), 'Type: ' + typeLabel(p.type), 'Question: ' + (cut(p.question, 500) || '(not given)'), '',
+      'Name: ' + one(c.name), 'Email: ' + one(c.email), 'Organization: ' + one(c.organization), 'Role: ' + one(c.role), 'Sector: ' + one(c.sector), 'Country: ' + one(c.country)];
+    if (c.phone) L.push('Phone: ' + one(c.phone));
+    L.push('Sharing: ' + (c.sharing || 'private'), 'Data owner agrees: ' + (c.owner_ok ? 'yes' : 'not ticked'), 'OK to contact me: ' + (c.consent ? 'yes' : 'not ticked'));
+    if (c.deadline) L.push('Needed by: ' + one(c.deadline));
+    if (c.credit) L.push('Credit: ' + one(c.credit));
+    if (c.heard) L.push('Heard about this from: ' + one(c.heard));
+    L.push('', 'Rough numbers (as typed; layers are listed top down)');
+    ROUGH.forEach(function (k) {
+      var v = k[0] === 'observations' ? p.observations : r[k[0]];
+      if (k[0] === 'layers') { String(v || '').split('; ').filter(Boolean).forEach(function (l, i) { L.push('Layer ' + (i + 1) + ': ' + cut(l, 120)); }); return; }
+      if (!k[2] && !one(v)) return; /* optional lines appear only when filled in */
+      L.push(k[1] + ': ' + (cut(v, 220) || '(not given)'));
+    });
+    if (lim.length) { L.push('', 'Flagged by the intake page:'); lim.slice(0, nmax).forEach(function (w) { L.push('- ' + cut(w.msg, 130)); }); if (lim.length > nmax) L.push('- (and ' + (lim.length - nmax) + ' more)'); }
+    L.push('', 'I understand this is for research use only and that the group will write back for details.', '');
+    return L.join('\n');
+  }
+  function mailtoHref(spec, warnings) {
+    var body = summaryText(spec, warnings, true); if (body.length > 1900) body = body.slice(0, 1900) + '\n...';
+    return 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent('HydrotherML benchmark: ' + (one(spec.problem && spec.problem.title) || 'untitled')) + '&body=' + encodeURIComponent(body);
+  }
+  return { one: one, roughAndNumbers: roughAndNumbers, SEA: SEA, SCHEMA: SCHEMA, GENERATOR: GENERATOR, ADDRESS: ADDRESS, TYPES: TYPES, ROUGH: ROUGH, slug: slug, emailOk: emailOk, typeLabel: typeLabel, validate: validate, problemJson: problemJson, summaryText: summaryText, mailtoHref: mailtoHref };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = HQ;
+/* ==== end core ==== */
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var STEPS = ['you', 'problem', 'send'], NAMES = { you: 'About you', problem: 'The problem', send: 'Send' }, step = 'you', cur = null, KEY = 'hydrotherml-quick-draft-v4', DEFAULTS = null;
+  $('p_type').innerHTML = HQ.TYPES.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('');
+
+  function renderNav() {
+    var i = Math.max(0, STEPS.indexOf(step));
+    $('stepnav').innerHTML = STEPS.map(function (s, n) { return '<li><button type="button" id="nav_' + s + '" data-step="' + s + '"' + (s === step ? ' aria-current="step"' : '') + ' aria-label="Step ' + (n + 1) + ': ' + NAMES[s] + '"><span class="n">' + (n + 1) + '</span><span class="t">' + NAMES[s] + '</span></button></li>'; }).join('');
+    $('progbar').style.width = (100 * (i + 1) / STEPS.length) + '%';
+    $('stepname').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ': ' + NAMES[step];
+    all('section[data-step]').forEach(function (s) { s.classList.toggle('active', s.getAttribute('data-step') === step); });
+  }
+  function scrollToStep() { /* always put the top of the step just under the sticky step bar */
+    var sec = document.querySelector('section[data-step="' + step + '"]'); if (!sec) return;
+    window.scrollTo(0, Math.max(0, sec.getBoundingClientRect().top + window.scrollY - $('stepbar').offsetHeight - 8));
+  }
+  function goStep(s) {
+    var i = STEPS.indexOf(step);
+    if (s === 'next') s = STEPS[Math.min(STEPS.length - 1, i + 1)]; else if (s === 'back') s = STEPS[Math.max(0, i - 1)];
+    if (STEPS.indexOf(s) < 0) return;
+    step = s; renderNav(); update(); scrollToStep();
+    var h = document.querySelector('section.active h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  function v(id) { return $(id).value.trim(); }
+  function readSpec() {
+    var pair = function (id) { return [v(id), $(id + '_u').value]; };
+    var rn = HQ.roughAndNumbers({ type: $('p_type').value, width: pair('q_width'), depth: pair('q_depth'), t_max: pair('q_tmax'), heat_depth: pair('q_heatdepth'), heat_flow: pair('q_heatflow'), time: pair('q_time'),
+      setting: $('q_setting').value, water: pair('q_water'), sed: pair('q_sed'), bk: pair('q_bk'), l_tu: $('l_tu').value, l_ku: $('l_ku').value,
+      layers: [1, 2, 3, 4].map(function (i) { return { name: v('l' + i + '_name'), th: v('l' + i + '_th'), k: v('l' + i + '_k') }; }), rocks: v('q_rocks'), wants: v('q_wants'), vary: v('q_vary'),
+      dynk: $('q_dynk').checked, dynk_how: v('q_dynk_how'), wish3d: $('q_3d').checked });
+    return { contact: { name: v('c_name'), organization: v('c_org'), email: v('c_email'), role: v('c_role'), sector: $('c_sector').value, country: v('c_country'), phone: v('c_phone'), deadline: v('c_deadline'), heard: v('c_heard'), credit: v('c_credit'), sharing: $('c_share').value, owner_ok: $('c_owner').checked, consent: $('c_consent').checked },
+      problem: { title: v('p_title'), type: $('p_type').value, question: v('p_question'), observations: '' },
+      rough: rn.rough, numbers: rn.numbers, requests: rn.requests };
+  }
+  function update() {
+    var spec = readSpec(), W = HQ.validate(spec), ok = HQ.emailOk(spec.contact.email), lab = { limit: 'Limit', warn: 'Check', note: 'Note' };
+    var sea = spec.problem.type === HQ.SEA;
+    $('dynk_how').hidden = !$('q_dynk').checked;
+    $('type_note').hidden = !sea; $('x_sea').hidden = !sea; $('x_flank').hidden = !sea || $('q_setting').value !== 'ridge_flank'; /* extra boxes only for the matching problem type */
+    $('warnings').innerHTML = W.map(function (w) { return '<li class="' + w.level + '"><b>' + lab[w.level] + ':</b> ' + esc(w.msg) + '</li>'; }).join('');
+    var n = W.filter(function (w) { return w.level !== 'note'; }).length;
+    $('issues').textContent = !ok && step !== 'you' ? 'Email address still needed (step 1)' : (n ? n + ' thing' + (n > 1 ? 's' : '') + ' to know on the last step' : '');
+    var summary = HQ.summaryText(spec, W, false);
+    cur = { spec: spec, warnings: W, summary: summary, json: JSON.stringify(HQ.problemJson(spec, W, new Date().toISOString()), null, 2) + '\n' };
+    $('summary').textContent = summary; $('out').textContent = cur.json;
+    /* the three send buttons need an email address to write back to */
+    $('sendgate').hidden = ok;
+    ['mailbtn', 'cp_sum', 'dl_json'].forEach(function (id) { $(id).disabled = !ok; });
+    if (ok) $('mailto').setAttribute('href', HQ.mailtoHref(spec, W)); else $('mailto').removeAttribute('href');
+    saveDraft();
+  }
+  var timer = null;
+  function later() { clearTimeout(timer); timer = setTimeout(update, 150); }
+
+  async function saveFile(filename, data, mime) {
+    try {
+      if (window.claude && typeof window.claude.use === 'function') {
+        var dl = await window.claude.use('downloads');
+        if (dl && typeof dl.save === 'function') { await dl.save({ filename: filename, data: data }); return 'saved'; }
+      }
+    } catch (e) { /* fall through to the browser download */ }
+    var blob = new Blob([data], { type: mime || 'text/plain' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    return 'download';
+  }
+  function flash(id, msg) { var e = $(id); e.textContent = msg; clearTimeout(e._t); e._t = setTimeout(function () { e.textContent = ''; }, 8000); }
+  async function copyText(text, statusId, btn) {
+    try { await navigator.clipboard.writeText(text); $('cp_fallback').hidden = true; flash(statusId, statusId === 'sumstatus' ? 'Copied. Nothing has been sent: paste it into an email to ' + HQ.ADDRESS + '.' : 'Copied.'); }
+    catch (e) {
+      var ta = $('cp_fallback'), row = btn.closest('.actions');
+      row.parentNode.insertBefore(ta, row.nextSibling); /* the box sits directly under the buttons that were pressed */
+      ta.hidden = false; ta.value = text; ta.focus({ preventScroll: true }); ta.select();
+      flash(statusId, 'Copy was blocked. The text is in the box just below these buttons: select it and copy by hand.');
+    }
+  }
+  function snapshot() { var o = { f: {}, step: step }; all('#intake input[id], #intake select[id], #intake textarea[id]').forEach(function (e) { if (e.id === 'cp_fallback') return; o.f[e.id] = e.type === 'checkbox' ? e.checked : e.value; }); return o; }
+  function restore(o) { Object.keys(o.f || {}).forEach(function (id) { var e = $(id); if (!e) return; if (e.type === 'checkbox') e.checked = !!o.f[id]; else e.value = o.f[id]; }); if (STEPS.indexOf(o.step) >= 0) step = o.step; }
+  function saveDraft() { try { localStorage.setItem(KEY, JSON.stringify(snapshot())); } catch (e) { /* storage may be unavailable; that is fine */ } }
+
+  DEFAULTS = snapshot();
+  try { var s = localStorage.getItem(KEY); if (s) restore(JSON.parse(s)); } catch (e) { /* ignore */ }
+  var form = $('intake');
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  form.addEventListener('input', later);
+  form.addEventListener('change', update);
+  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-go')) goStep(b.getAttribute('data-go')); else if (b.hasAttribute('data-step')) goStep(b.getAttribute('data-step'));
+  });
+  $('cp_sum').addEventListener('click', function () { if (cur) copyText('To: ' + HQ.ADDRESS + '\nSubject: HydrotherML benchmark: ' + (cur.spec.problem.title || 'untitled') + '\n\n' + cur.summary, 'sumstatus', this); });
+  $('cp_one').addEventListener('click', function () { if (cur) copyText(cur.json, 'onestatus', this); });
+  $('dl_json').addEventListener('click', async function () {
+    if (!cur) return; var name = HQ.slug(cur.spec.problem.title) + '_problem.json';
+    await saveFile(name, cur.json, 'application/json'); flash('sumstatus', name + ' saved to your device. Nothing has been sent: attach it to an email to ' + HQ.ADDRESS + '.');
+  });
+  $('mailbtn').addEventListener('click', function () { if (this.disabled) return; $('mailnote').hidden = false; $('sumstatus').textContent = ''; });
+  $('mailto').setAttribute('tabindex', '-1');
+  $('mailbtn').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('mailto').click(); } });
+  $('preset_reset').addEventListener('click', function () { var o = JSON.parse(JSON.stringify(DEFAULTS)); o.step = 'you'; restore(o); $('mailnote').hidden = true; renderNav(); update(); scrollToStep(); });
+
+  renderNav(); update();
+})();
+</script>
+</body>
+</html>
